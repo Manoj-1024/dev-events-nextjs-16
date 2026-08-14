@@ -11,8 +11,16 @@ interface Props {
 }
 
 const EventCard = ({ title, image, slug, time, location, date }: Props) => {
+  const eventSlug =
+    slug ||
+    String(title)
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, "-")
+      .replace(/[^a-z0-9\-]/g, "");
+
   return (
-    <Link href={`/events/${slug}`}>
+    <Link href={`/events/${eventSlug}`} id="event-card">
       <Image
         src={image}
         alt={title}
@@ -20,8 +28,14 @@ const EventCard = ({ title, image, slug, time, location, date }: Props) => {
         height={300}
         className="poster"
       />{" "}
-      <div className="flex flex-row gap-2">
-        <Image src="/icons/pin.svg" alt="location" width={14} height={14} />
+      <div className="flex flex-row">
+        <Image
+          src="/icons/pin.svg"
+          alt="location"
+          width={14}
+          height={14}
+          style={{ width: "auto", height: "auto" }}
+        />
         <p>{location}</p>
       </div>
       <p className="title">{title}</p>
@@ -32,11 +46,18 @@ const EventCard = ({ title, image, slug, time, location, date }: Props) => {
             alt="calendar"
             width={14}
             height={14}
+            style={{ width: "auto", height: "auto" }}
           />
           <p>{date}</p>
         </div>
         <div>
-            <Image src="/icons/clock.svg" alt="time" width={14} height={14} />
+            <Image
+              src="/icons/clock.svg"
+              alt="time"
+              width={14}
+              height={14}
+              style={{ width: "auto", height: "auto" }}
+            />
             <p>{time}</p>
          </div>
       </div>
